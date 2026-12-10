@@ -298,7 +298,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%; /* Turunin dikit biar wajah keliatan */
+  object-position: center 20%; 
   opacity: 0.6;
   z-index: 0;
 }
@@ -311,8 +311,8 @@ body {
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 15px 35px rgba(122, 107, 93, 0.15);
-  background: rgba(255, 255, 255, 0.5); /* Kaca Transparan 50% */
-  backdrop-filter: blur(5px); /* Blur kaca */
+  background: rgba(255, 255, 255, 0.5); 
+  backdrop-filter: blur(5px); 
   padding: 2rem 1.5rem;
   border: 1px solid rgba(212, 175, 55, 0.4);
   z-index: 1;
@@ -346,6 +346,8 @@ body {
   color: var(--text-dark);
   margin-bottom: 0.3rem;
   font-weight: 700;
+  line-height: 1.3;
+  min-height: 2.6rem; 
 }
 
 .person-title {
@@ -758,23 +760,34 @@ body {
 @media (max-width: 480px) {
   .cover-title { font-size: 2.8rem; }
   
-  /* UKURAN KOTAK NAMA MEMPELAI DI HP */
+  /* Paksa kotak mempelai sejajar kiri-kanan di HP */
+  .couple-container {
+    flex-direction: row;
+    gap: 0.5rem; 
+  }
+
   .person {
-    flex: 1 1 100%;       
-    max-width: 260px;     /* Kotak lebih kecil */
-    padding: 1.5rem 1rem; /* Jarak dalam lebih rapat */
-    margin: 0 auto;       
+    flex: 1 1 45%;       
+    max-width: 165px;    
+    padding: 1rem 0.5rem; 
+    margin: 0; 
   }
   
   .person-monogram {
-    width: 70px;          
-    height: 70px;
-    font-size: 2.2rem;    
-    margin-bottom: 1rem;
+    width: 55px;          
+    height: 55px;
+    font-size: 1.6rem;    
+    margin-bottom: 0.8rem;
+    border-width: 2px;
   }
   
-  .person-name { font-size: 1.3rem; } 
-  .person-desc { font-size: 0.85rem; }
+  .person-name { font-size: 1rem; line-height: 1.2; min-height: 2.4rem; } 
+  .person-desc { font-size: 0.7rem; line-height: 1.4; }
+  
+  .couple-ampersand {
+    font-size: 1.5rem; 
+    margin: 0 -0.2rem; /* Rapatkan tanda & */
+  }
   
   .section-title { font-size: 1.6rem; }
   .maps-wrapper iframe { height: 300px; }
