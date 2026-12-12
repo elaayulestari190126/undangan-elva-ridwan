@@ -1,4 +1,4 @@
-/* ========== RESET & VARIABEL (TEMA CREAM LEMBUT) ========== */
+/* ========== RESET & VARIABEL (TEMA NAVY, GOLD, CREAM, WHITE) ========== */
 * {
   margin: 0;
   padding: 0;
@@ -6,15 +6,18 @@
 }
 
 :root {
-  --cream-bg: #FCFAF5;       
-  --cream-dark: #F3EBE1;     
-  --gold: #D4AF37;           
-  --gold-light: #F3E5AB;     
-  --text-dark: #4A4036;      
-  --text-soft: #7A6B5D;      
-  --shadow: 0 10px 30px rgba(122, 107, 93, 0.08);
+  --navy-dark: #0D1B2A;      /* Navy gelap elegan */
+  --navy-light: #1B263B;     /* Navy agak terang */
+  --gold: #D4AF37;           /* Emas mewah */
+  --gold-light: #F3E5AB;     /* Emas muda */
+  --cream-bg: #F8F5EE;       /* Cream sangat lembut untuk background */
+  --white: #FFFFFF;          
+  --text-dark: #1A1A1A;      
+  --text-soft: #555555;      
+  --shadow: 0 10px 30px rgba(13, 27, 42, 0.1);
   --font-serif: 'Playfair Display', serif;
   --font-sans: 'Montserrat', sans-serif;
+  --font-script: 'Great Vibes', cursive;
 }
 
 html {
@@ -29,6 +32,14 @@ body {
   overflow-x: hidden;
 }
 
+/* Font Script (Tulisan Tangan) */
+.script-names {
+  font-family: var(--font-script);
+  color: var(--gold);
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
 /* ========== COVER / PEMBUKA ========== */
 .cover {
   position: fixed;
@@ -36,7 +47,7 @@ body {
   left: 0;
   width: 100%;
   height: 100vh;
-  background: linear-gradient(135deg, rgba(252, 250, 245, 0.9) 0%, rgba(243, 235, 225, 0.85) 100%);
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -47,11 +58,12 @@ body {
   overflow: hidden;
 }
 
+/* Ornamen Bunga di Cover */
 .cover::before {
   content: "❀ ✿ ❀";
   position: absolute;
   font-size: 10rem;
-  color: rgba(212, 175, 55, 0.08);
+  color: rgba(212, 175, 55, 0.15);
   top: 10%;
   left: 5%;
   transform: rotate(-20deg);
@@ -63,7 +75,7 @@ body {
   content: "✿ ❀ ✿";
   position: absolute;
   font-size: 12rem;
-  color: rgba(212, 175, 55, 0.08);
+  color: rgba(212, 175, 55, 0.15);
   bottom: 10%;
   right: 5%;
   transform: rotate(15deg);
@@ -87,36 +99,23 @@ body {
 }
 
 .cover-subtitle {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  letter-spacing: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  color: var(--text-soft);
+  color: var(--gold-light);
   font-weight: 500;
   margin-bottom: 1.5rem;
 }
 
 .cover-title {
-  font-family: var(--font-serif);
-  font-size: clamp(3rem, 10vw, 5.5rem);
-  font-weight: 600;
-  color: var(--gold);
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
-
-.cover-title .ampersand {
-  display: block;
-  font-size: 0.6em;
-  color: var(--text-dark);
-  font-style: italic;
-  margin: 0.2rem 0;
+  margin-bottom: 1.5rem;
 }
 
 .cover-date {
   font-family: var(--font-sans);
   font-size: 1.1rem;
-  color: var(--text-dark);
+  color: var(--white);
   letter-spacing: 3px;
   margin: 2rem 0 3rem;
   font-weight: 500;
@@ -128,9 +127,9 @@ body {
 
 .cover-date::before,
 .cover-date::after {
-  content: '♥';
+  content: '✦';
   color: var(--gold);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 
 /* Tombol Buka Undangan */
@@ -139,16 +138,17 @@ body {
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 2.5rem;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: #FFF;
+  background: var(--gold);
+  color: var(--navy-dark);
   font-family: var(--font-sans);
   font-size: 0.95rem;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   border: none;
   border-radius: 50px;
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
   transition: all 0.4s ease;
   position: relative;
   overflow: hidden;
@@ -156,7 +156,8 @@ body {
 
 .btn-open:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 12px 35px rgba(212, 175, 55, 0.6);
+  background: var(--gold-light);
 }
 
 .btn-open i { font-size: 1.1rem; }
@@ -191,7 +192,7 @@ body {
   content: "❀";
   position: absolute;
   font-size: 15rem;
-  color: rgba(212, 175, 55, 0.05);
+  color: rgba(212, 175, 55, 0.08);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -200,7 +201,7 @@ body {
 
 .hero-ornament {
   font-family: var(--font-serif);
-  font-size: 3rem;
+  font-size: 2.5rem;
   color: var(--gold);
   margin-bottom: 1rem;
 }
@@ -209,7 +210,7 @@ body {
   font-family: var(--font-serif);
   font-size: clamp(2rem, 6vw, 3.5rem);
   font-weight: 500;
-  color: var(--text-dark);
+  color: var(--navy-dark);
   margin-bottom: 1.5rem;
 }
 
@@ -256,7 +257,7 @@ body {
 /* ========== MEMPELAI ========== */
 .couple {
   padding: 6rem 2rem;
-  background: var(--cream-dark);
+  background: var(--white);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -265,19 +266,19 @@ body {
 .section-title {
   font-family: var(--font-serif);
   font-size: clamp(1.8rem, 5vw, 2.8rem);
-  color: var(--gold);
+  color: var(--navy-dark);
   margin-bottom: 0.5rem;
-  text-shadow: 0 2px 10px rgba(252, 250, 245, 0.8);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
 }
 
 .section-subtitle {
   font-size: 0.9rem;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: var(--text-dark);
+  color: var(--gold);
   margin-bottom: 3rem;
-  font-weight: 500;
-  text-shadow: 0 2px 10px rgba(252, 250, 245, 0.8);
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
 }
 
 .couple-container {
@@ -299,22 +300,22 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 20%; 
-  opacity: 0.6;
+  opacity: 0.15; /* Lebih transparan agar elegan */
   z-index: 0;
 }
 
-/* KOTAK NAMA (TRANSPARAN) */
+/* KOTAK NAMA (TRANSPARAN EFEK KACA) */
 .person {
   flex: 1 1 240px;
   max-width: 280px;
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(122, 107, 93, 0.15);
-  background: rgba(255, 255, 255, 0.5); 
-  backdrop-filter: blur(5px); 
+  box-shadow: 0 15px 35px rgba(13, 27, 42, 0.15);
+  background: rgba(255, 255, 255, 0.75); 
+  backdrop-filter: blur(10px); 
   padding: 2rem 1.5rem;
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.3);
   z-index: 1;
 }
 
@@ -323,54 +324,36 @@ body {
   z-index: 2;
 }
 
-.person-monogram {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  margin: 0 auto 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  font-family: var(--font-serif);
-  font-size: 3rem;
-  font-style: italic;
-  background: rgba(255, 255, 255, 0.9);
-  border: 3px solid var(--gold);
-  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.1);
-}
-
 .person-name {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  color: var(--text-dark);
-  margin-bottom: 0.3rem;
-  font-weight: 700;
-  line-height: 1.3;
-  min-height: 2.6rem; 
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  min-height: 3rem; 
 }
 
 .person-title {
   font-size: 0.85rem;
-  color: var(--gold);
+  color: var(--navy-dark);
   letter-spacing: 2px;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 1rem;
 }
 
 .person-desc {
   font-size: 0.95rem;
-  color: var(--text-dark);
+  color: var(--text-soft);
   font-weight: 500;
   line-height: 1.8;
 }
 
 .couple-ampersand {
-  font-family: var(--font-serif);
+  font-family: var(--font-script);
   font-size: 4rem;
   color: var(--gold);
-  font-style: italic;
   flex: 0 0 auto;
   z-index: 1;
 }
@@ -393,56 +376,56 @@ body {
 .event-card {
   flex: 1 1 300px;
   max-width: 400px;
-  background: #FFF;
+  background: var(--white);
   border-radius: 20px;
   padding: 2.5rem 2rem;
   text-align: center;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.3);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
   position: relative;
   overflow: hidden;
 }
 
 .event-card::before {
-  content: "✿";
+  content: "✦";
   position: absolute;
   top: -10px;
   right: -10px;
   font-size: 6rem;
-  color: rgba(212, 175, 55, 0.05);
+  color: rgba(212, 175, 55, 0.08);
   pointer-events: none;
 }
 
 .event-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(122, 107, 93, 0.15);
+  box-shadow: 0 20px 40px rgba(13, 27, 42, 0.15);
 }
 
 .event-icon {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  background: var(--navy-dark);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.5rem;
-  color: #FFF;
+  color: var(--gold);
   font-size: 1.5rem;
 }
 
 .event-card h3 {
   font-family: var(--font-serif);
   font-size: 1.6rem;
-  color: var(--text-dark);
+  color: var(--navy-dark);
   margin-bottom: 1rem;
 }
 
 .event-card .date {
   font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-dark);
+  font-weight: 700;
+  color: var(--gold);
   margin-bottom: 0.5rem;
 }
 
@@ -450,6 +433,7 @@ body {
   font-size: 0.95rem;
   color: var(--text-soft);
   margin-bottom: 1rem;
+  font-weight: 500;
 }
 
 .event-card .location {
@@ -459,8 +443,8 @@ body {
 }
 
 .event-card .location strong {
-  color: var(--gold);
-  font-weight: 600;
+  color: var(--navy-dark);
+  font-weight: 700;
 }
 
 /* ========== TOMBOL MAPS ========== */
@@ -470,11 +454,11 @@ body {
   gap: 0.55rem;
   margin-top: 1.5rem;
   padding: 0.7rem 1.4rem;
-  background: var(--text-dark);
+  background: var(--navy-dark);
   color: var(--gold-light);
   font-family: var(--font-sans);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 1px;
   border-radius: 50px;
   text-decoration: none;
@@ -483,7 +467,7 @@ body {
 
 .btn-maps:hover {
   background: var(--gold);
-  color: #FFF;
+  color: var(--navy-dark);
   transform: translateY(-2px);
 }
 
@@ -495,9 +479,9 @@ body {
 
 /* ========== ORNAMEN BUNGA (QUOTE) ========== */
 .floral-interlude {
-  padding: 4.5rem 1.5rem;
+  padding: 5rem 1.5rem;
   text-align: center;
-  background: var(--cream-dark);
+  background: var(--navy-dark);
   position: relative;
   overflow: hidden;
 }
@@ -507,7 +491,7 @@ body {
   content: "❀";
   position: absolute;
   font-size: 10rem;
-  color: rgba(212, 175, 55, 0.1);
+  color: rgba(212, 175, 55, 0.15);
   top: 50%;
   transform: translateY(-50%);
 }
@@ -519,12 +503,11 @@ body {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(1.15rem, 3vw, 1.6rem);
-  color: var(--text-dark);
+  color: var(--cream-bg);
   max-width: 650px;
   margin: 0 auto;
   line-height: 1.8;
 }
-.floral-line { color: var(--gold); letter-spacing: .5rem; margin-top: 1rem; }
 
 /* ========== RSVP / UCAPAN ========== */
 .rsvp {
@@ -535,11 +518,11 @@ body {
 .rsvp-form {
   max-width: 600px;
   margin: 0 auto;
-  background: #FFF;
+  background: var(--white);
   padding: 2.5rem;
   border-radius: 20px;
   box-shadow: var(--shadow);
-  border: 1px solid rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.3);
 }
 
 .form-group {
@@ -550,8 +533,8 @@ body {
 .form-group label {
   display: block;
   font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-dark);
+  font-weight: 700;
+  color: var(--navy-dark);
   margin-bottom: 0.5rem;
 }
 
@@ -560,7 +543,7 @@ body {
 .form-group textarea {
   width: 100%;
   padding: 0.9rem 1.2rem;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(13, 27, 42, 0.2);
   border-radius: 12px;
   font-family: var(--font-sans);
   font-size: 0.95rem;
@@ -574,7 +557,7 @@ body {
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
 }
 
 .form-group textarea { resize: vertical; min-height: 100px; }
@@ -582,8 +565,8 @@ body {
 .btn-submit {
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: #FFF;
+  background: var(--navy-dark);
+  color: var(--gold-light);
   border: none;
   border-radius: 12px;
   font-family: var(--font-sans);
@@ -596,7 +579,9 @@ body {
 }
 
 .btn-submit:hover {
-  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  background: var(--gold);
+  color: var(--navy-dark);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
   transform: translateY(-2px);
 }
 
@@ -609,29 +594,29 @@ body {
 }
 
 .wish-item {
-  background: #FFF;
+  background: var(--white);
   padding: 1.2rem 1.5rem;
   border-radius: 14px;
   margin-bottom: 1rem;
-  box-shadow: 0 4px 15px rgba(122, 107, 93, 0.05);
+  box-shadow: 0 4px 15px rgba(13, 27, 42, 0.05);
   border-left: 4px solid var(--gold);
   animation: fadeIn 0.5s ease;
   text-align: left;
 }
 
-.wish-item .wish-name { font-weight: 700; color: var(--text-dark); font-size: 0.95rem; margin-bottom: 0.3rem; }
-.wish-item .wish-status { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.wish-item .wish-name { font-weight: 700; color: var(--navy-dark); font-size: 0.95rem; margin-bottom: 0.3rem; }
+.wish-item .wish-status { font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; font-weight: 700; }
 .wish-item .wish-message { font-size: 0.9rem; color: var(--text-soft); line-height: 1.7; }
 
 .wishes-list::-webkit-scrollbar { width: 6px; }
-.wishes-list::-webkit-scrollbar-track { background: var(--cream-dark); border-radius: 10px; }
+.wishes-list::-webkit-scrollbar-track { background: var(--cream-bg); border-radius: 10px; }
 .wishes-list::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
 
 /* ========== WEDDING GIFT ========== */
 .gift-section {
   padding: 5rem 1.5rem;
   text-align: center;
-  background: #FFF;
+  background: var(--white);
 }
 
 .gift-ornament { color: var(--gold); font-size: 2.3rem; margin-bottom: .5rem; }
@@ -643,28 +628,28 @@ body {
   padding: 1.8rem;
   border-radius: 20px;
   text-align: left;
-  color: #FFF;
-  background: linear-gradient(145deg, #3A322B, #4A4036);
-  box-shadow: 0 16px 38px rgba(122, 107, 93, 0.2);
+  color: var(--white);
+  background: linear-gradient(145deg, var(--navy-dark), var(--navy-light));
+  box-shadow: 0 16px 38px rgba(13, 27, 42, 0.25);
   position: relative;
   overflow: hidden;
 }
 
 .bank-card::before {
-  content: "✿ ❀ ✿";
+  content: "✦ ✧ ✦";
   position: absolute;
   top: 12px;
   right: 18px;
-  color: rgba(212, 175, 55, 0.3);
-  font-size: 1rem;
+  color: rgba(212, 175, 55, 0.4);
+  font-size: 1.2rem;
   letter-spacing: 0.5rem;
 }
 
 .bank-card-top { display: flex; justify-content: space-between; align-items: center; }
-.bank-name { font-weight: 600; font-size: 1.25rem; letter-spacing: .5px; color: var(--gold-light); }
+.bank-name { font-weight: 700; font-size: 1.25rem; letter-spacing: .5px; color: var(--gold-light); }
 .bank-flower { font-size: 1.7rem; color: var(--gold); }
-.bank-label { color: #B0A395; font-size: .78rem; margin-top: 1.7rem; }
-.bank-number { color: #FFF; font-size: clamp(1.45rem, 5vw, 1.8rem); letter-spacing: 1.5px; font-weight: 600; margin: .2rem 0 1.3rem; }
+.bank-label { color: rgba(255, 255, 255, 0.7); font-size: .78rem; margin-top: 1.7rem; }
+.bank-number { color: var(--white); font-size: clamp(1.45rem, 5vw, 1.8rem); letter-spacing: 1.5px; font-weight: 700; margin: .2rem 0 1.3rem; }
 
 .btn-copy-bank {
   display: inline-flex;
@@ -675,11 +660,11 @@ body {
   border-radius: 9px;
   color: var(--gold-light);
   background: transparent;
-  font: 500 .88rem var(--font-sans);
+  font: 600 .88rem var(--font-sans);
   cursor: pointer;
   transition: background .2s ease, color .2s ease;
 }
-.btn-copy-bank:hover { background: var(--gold); color: #FFF; }
+.btn-copy-bank:hover { background: var(--gold); color: var(--navy-dark); }
 .copy-feedback { min-height: 1.2rem; font-size: .78rem; color: var(--gold-light); margin-top: .55rem; }
 
 /* ========== SECTION MAPS ========== */
@@ -697,28 +682,27 @@ body {
   margin: 0 auto;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 18px 45px rgba(122, 107, 93, 0.12);
-  border: 6px solid #FFF;
+  box-shadow: 0 18px 45px rgba(13, 27, 42, 0.15);
+  border: 8px solid var(--white);
+  outline: 1px solid rgba(212, 175, 55, 0.3);
 }
 .maps-wrapper iframe { display: block; width: 100%; height: 380px; border: 0; }
 
 /* ========== FOOTER ========== */
 .footer {
-  background: var(--text-dark);
+  background: var(--navy-dark);
   color: var(--cream-bg);
   text-align: center;
   padding: 3rem 2rem;
 }
 
 .footer .footer-names {
-  font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: 3rem;
   margin-bottom: 1rem;
-  font-weight: 500;
   color: var(--gold);
 }
 
-.footer p { font-size: 0.9rem; font-weight: 300; opacity: 0.9; }
+.footer p { font-size: 0.9rem; font-weight: 400; opacity: 0.9; max-width: 600px; margin: 0 auto; }
 .footer .heart { color: var(--gold); margin: 0 0.3rem; }
 
 /* ========== MUSIC PLAYER ========== */
@@ -730,13 +714,14 @@ body {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: #FFF;
+  background: var(--navy-dark);
+  color: var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 6px 20px rgba(13, 27, 42, 0.4);
+  border: 2px solid var(--gold);
   transition: transform 0.3s ease;
 }
 .music-player:hover { transform: scale(1.1); }
@@ -759,6 +744,7 @@ body {
 
 @media (max-width: 480px) {
   .cover-title { font-size: 2.8rem; }
+  .script-names { font-size: 2.2rem; }
   
   /* Paksa kotak mempelai sejajar kiri-kanan di HP */
   .couple-container {
@@ -773,22 +759,15 @@ body {
     margin: 0; 
   }
   
-  .person-monogram {
-    width: 55px;          
-    height: 55px;
-    font-size: 1.6rem;    
-    margin-bottom: 0.8rem;
-    border-width: 2px;
-  }
-  
-  .person-name { font-size: 1rem; line-height: 1.2; min-height: 2.4rem; } 
+  .person-name { font-size: 1.6rem; line-height: 1.1; min-height: 2.5rem; } 
   .person-desc { font-size: 0.7rem; line-height: 1.4; }
   
   .couple-ampersand {
-    font-size: 1.5rem; 
-    margin: 0 -0.2rem; /* Rapatkan tanda & */
+    font-size: 2.5rem; 
+    margin: 0 -0.2rem; 
   }
   
   .section-title { font-size: 1.6rem; }
   .maps-wrapper iframe { height: 300px; }
+  .footer .footer-names { font-size: 2.5rem; }
 }
